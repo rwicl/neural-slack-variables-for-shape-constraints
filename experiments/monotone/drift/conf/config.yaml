@@ -1,0 +1,29 @@
+defaults: [common, _self_]
+
+protocol:
+  trajectory_points: 1000
+
+nsv:
+  method:
+    name: nsv
+    rho: 1.0e3
+    eps: {dfdx: 1.0e-2}
+    transform: asinh-feasible
+    softness: 0.01
+    p: 2.0
+    slack_lr: 5.0e-4
+  slack: {type: siren, omega_0: 5.0, hidden_channels: [16, 16, 16], output: exp, raw_init: 0.0}
+
+arms:
+  hinge:
+    margin: replayed_min
+    method: {name: ema, rho: "${nsv.method.rho}", half_life: 0, margin_init: 1.0, transform: asinh-feasible, softness: 0.01, p: 2.0}
+  pen:
+    margin: replayed_min
+    method: {name: pen, rho: 10.0, p: 1.0}
+  lag:
+    margin: replayed_min
+    method: {name: lag, dual_step: 1.0}
+  alm:
+    margin: replayed_min
+    method: {name: alm, rho: 1.0e3, dual_step: null}

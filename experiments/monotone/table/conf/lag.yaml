@@ -1,0 +1,3 @@
+defaults: [protocol, _self_]
+
+method: {name: lag, eps: {dfdx: "${eps}"}, dual_step: 1.0}

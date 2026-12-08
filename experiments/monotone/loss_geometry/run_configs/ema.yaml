@@ -1,0 +1,11 @@
+defaults: [protocol, _self_]
+
+method:
+  name: ema
+  rho: 1.0
+  eps: {dfdx: "${eps}"}
+  half_life: 0
+  margin_init: 1.0
+  transform: identity
+  softness: null
+  p: 2.0

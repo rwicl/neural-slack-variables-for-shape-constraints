@@ -1,0 +1,4 @@
+defaults: [protocol, _self_]
+
+model: {type: cmnn, hidden_channels: [16, 16, 16, 16], hidden_activation: softplus}
+method: {name: baseline}

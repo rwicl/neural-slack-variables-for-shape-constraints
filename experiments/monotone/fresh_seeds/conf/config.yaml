@@ -1,0 +1,11 @@
+runs:
+  nsv_default: {config: nsv_default.yaml}
+  nsv_selected: {config: nsv_selected.yaml}
+  ema: {config: ema.yaml, sweep: {method.half_life: [1]}}
+seeds: [152, 153, 154, 155, 156]
+overrides: []
+n_jobs: 1
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

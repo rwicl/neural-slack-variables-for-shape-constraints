@@ -1,0 +1,14 @@
+runs:
+  nsv:
+    config: nsv.yaml
+    label: NSV
+    sweep:
+      +slack: [mlp_1, mlp_4, mlp_16, mlp_64, mlp_256, siren_1, siren_4, siren_16, siren_64, siren_256]
+      method.slack_lr: [6.25e-5, 2.5e-4, 1.0e-3, 4.0e-3, 1.6e-2]
+seeds: [47, 48, 49, 50, 51]
+overrides: []
+n_jobs: 3
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

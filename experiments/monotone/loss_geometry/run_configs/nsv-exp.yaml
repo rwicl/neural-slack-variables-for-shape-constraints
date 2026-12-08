@@ -1,0 +1,12 @@
+defaults: [protocol, _self_]
+
+method:
+  name: nsv
+  rho: 100.0
+  eps: {dfdx: "${eps}"}
+  transform: identity
+  softness: null
+  p: 2.0
+  slack_lr: 5.0e-4
+
+slack: {type: siren, omega_0: 5.0, hidden_channels: [16, 16, 16], output: exp, raw_init: 0.0}

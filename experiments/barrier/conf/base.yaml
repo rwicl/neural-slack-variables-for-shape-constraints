@@ -1,0 +1,30 @@
+seed: {init: 0, data: 42, points: 0}
+
+problem:
+  gamma: 1.0
+  margin: {init: 1.0e-3, unsafe: 1.0e-3, nagumo: 0.0}
+  num_samples: 400
+  set_pad: 0.0
+  pad: 0.0
+  num_eval_samples: 1000000
+  eval_shape: [1000, 1000]
+
+points: {shape: [50, 20], randomize: true}
+
+model: {type: plain, hidden_channels: [10, 10], hidden_activation: square}
+
+optimizer: {_target_: torch.optim.Adam, lr: 1.0e-3, betas: [0.9, 0.99]}
+scheduler: {start: 4500, factor: 0.5}
+
+train:
+  num_epochs: 5000
+  clip_grad_norm: null
+  eval_every: 1000
+  log_every: 1000
+
+hydra:
+  job:
+    config:
+      override_dirname: {kv_sep: _, item_sep: /, exclude_keys: [seed]}
+  sweep:
+    subdir: ${run_subdir:${hydra.job.override_dirname},${seed.init}}

@@ -1,0 +1,15 @@
+dims: [2, 3, 4, 5]
+runs:
+  baseline: {config: baseline.yaml, sweep: {problem.dim: "${dims}"}}
+  pen: {config: pen.yaml, sweep: {problem.dim: "${dims}"}}
+  nsv: {config: nsv.yaml, sweep: {problem.dim: "${dims}"}}
+  nsv-h1: {config: nsv-h1.yaml, sweep: {problem.dim: "${dims}"}}
+  icnn: {config: icnn.yaml, sweep: {problem.dim: "${dims}"}}
+seeds: [0, 1, 2, 3, 4]
+surface_method: nsv
+overrides: []
+n_jobs: 1
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

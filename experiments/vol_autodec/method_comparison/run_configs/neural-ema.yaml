@@ -1,0 +1,16 @@
+defaults: [base, _self_]
+
+method:
+  name: neural-ema
+  rho: {ramp: cooldown, value: 100.0, factor: 1.01, patience: 1, weight_max: 1.0e4, active_epochs: 900}
+  eps: {cal: "${eps}", str: "${eps}"}
+  transform: asinh-feasible
+  softness: 0.01
+  p: 2.0
+  half_life: 4
+  target_lr: 3.0e-4
+  target_phase_every: 1
+  target_phase_epochs: 1
+  clip_grad_norm: ${train.clip_grad_norm}
+
+slack: {hidden_channels: [64, 64, 64], omega_0: 30.0, film_hidden_channels: [128], output: exp, raw_init: 0.0}

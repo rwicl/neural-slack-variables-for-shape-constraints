@@ -1,0 +1,12 @@
+defaults: [base, _self_]
+
+method:
+  name: nsv
+  rho: 1.0
+  eps: {init: 1.0e-6, unsafe: 1.0e-6, nagumo: 1.0e-6}
+  transform: asinh-feasible
+  softness: 0.01
+  p: 2.0
+  slack_lr: 1.0e-3
+
+slack: {output: exp, raw_init: 0.0}

@@ -1,0 +1,34 @@
+[project]
+name = "nsv"
+version = "0.1.0"
+description = "Neural slack variables for shape constraints"
+requires-python = ">=3.12"
+dependencies = [
+    "tensordict>=0.10.0",
+    "torch>=2.14.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.17,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[dependency-groups]
+experiments = [
+    "hydra-core>=1.3.2",
+    "hydra-joblib-launcher>=1.2.0",
+    "joblib>=1.6.0",
+    "matplotlib>=3.10.8",
+    "numpy>=2.5.3",
+    "omegaconf>=2.3.0",
+    "pandas>=2.3.3",
+    "python-dotenv>=1.2.1",
+    "pyyaml>=6.0.3",
+    "scienceplots>=2.2.0",
+    "scipy>=1.16.3",
+]
+
+[tool.uv]
+default-groups = ["experiments"]

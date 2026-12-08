@@ -1,0 +1,24 @@
+protocol:
+  device: cpu
+  problem:
+    num_data_points: 100
+    noise_std: 0.1
+    inner_slope: -0.1
+    pad: 0.05
+    num_eval_points: 10000
+  points: {size: 200, randomize: false}
+  model: {type: plain, hidden_channels: [16, 16, 16, 16], hidden_activation: softplus}
+  optimizer: {_target_: torch.optim.Adam, lr: 1.0e-3}
+  train:
+    num_epochs: 10000
+    eval_every: 10
+    log_every: 1000
+    clip_grad_norm: 10.0
+  trajectory_points: 200
+
+seeds: [52]
+n_jobs: 3
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

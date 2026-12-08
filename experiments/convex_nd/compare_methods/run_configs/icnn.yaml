@@ -1,0 +1,4 @@
+defaults: [base, _self_]
+
+model: {type: icnn, hidden_channels: [128, 128, 128]}
+method: {name: baseline}

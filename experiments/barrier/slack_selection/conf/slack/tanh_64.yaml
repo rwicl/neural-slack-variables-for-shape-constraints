@@ -1,0 +1,2 @@
+# @package _global_
+slack: {type: plain, hidden_channels: [64, 64, 64], hidden_activation: tanh}

@@ -1,0 +1,34 @@
+runs:
+  nsv: {config: nsv.yaml}
+  pen: {config: pen.yaml}
+  joint-neural-alm: {config: joint-neural-alm.yaml}
+  pdl-1: {config: pdl-neural-alm.yaml}
+  pdl-5: {config: pdl-neural-alm.yaml, sweep: {method.dual_phase_epochs: [5]}}
+  neural-ema: {config: neural-ema.yaml, sweep: {method.half_life: [0, 0.5, 1, 2, 4]}}
+seeds: [0, 1, 2]
+overrides: []
+n_jobs: 1
+
+evaluation:
+  device: cpu
+  batch_size: 10
+  num_points: 1000
+  k_range: [-1.0, 1.0]
+  aggregate_posterior: {num_surfaces: 1000, seed: 10}
+
+calibration:
+  spread_beta: 1000.0
+  datasets:
+    spx: {underlying: SPX, start: "2025-01-01", end: "2025-08-29", indices: null}
+    ndx: {underlying: NDX, start: "2025-01-01", end: "2025-08-29", indices: null}
+    rut: {underlying: RUT, start: "2025-01-01", end: "2025-08-29", indices: null}
+    djx: {underlying: DJX, start: "2025-01-01", end: "2025-08-29", indices: null}
+  domain: {t_min: 0.01, t_max: 1.0, keep_enclosing_slices: false}
+  steps: 30
+  weight_scale: 0.1
+  num_points: 1000
+  k_range: [-1.0, 1.0]
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

@@ -1,0 +1,3 @@
+defaults: [base, _self_]
+
+method: {name: pen, rho: 1.0, eps: {init: 1.0e-6, unsafe: 1.0e-6, nagumo: 1.0e-6}, p: 1.0}

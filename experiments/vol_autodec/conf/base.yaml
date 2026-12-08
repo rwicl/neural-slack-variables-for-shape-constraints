@@ -1,0 +1,50 @@
+device: mps
+seed: 0
+data_dir: ${oc.env:NSV_DATA_DIR}
+
+datasets:
+  spx: {underlying: SPX, start: null, end: "2024-12-31", indices: [0, 1250, 10]}
+  ndx: {underlying: NDX, start: null, end: "2024-12-31", indices: [0, 1250, 10]}
+  rut: {underlying: RUT, start: null, end: "2024-12-31", indices: [0, 1250, 10]}
+  djx: {underlying: DJX, start: null, end: "2024-12-31", indices: [0, 1250, 10]}
+domain: {t_min: 0.01, t_max: 1.0, keep_enclosing_slices: true}
+reflect: true
+k_bucket: 100
+
+model:
+  latent_channels: 8
+  max_slices: 20
+  init_alpha: 0.5
+  transformer:
+    num_layers: 6
+    num_fourier_features: 32
+    num_heads: 4
+    value_channels: 8
+    lifting_hidden_channels: [64]
+    projection_hidden_channels: [64]
+  vol: {hidden_channels: [32, 32, 32], omega_0: 30.0, film_hidden_channels: [128]}
+  gp_prior: {lengthscale: 0.5, variance: 0.01, jitter: 1.0e-5, learn_hyperparams: true}
+
+points: {size: 128, k_range: [-1.05, 1.05], randomize: true}
+
+beta: 1.0e-3
+spread_beta: null
+eps: 1.0e-3
+
+method: {name: baseline}
+
+train:
+  num_epochs: 1000
+  batch_size: 64
+  lr: {transformer: 3.0e-4, decoder: 3.0e-4, codes: 3.0e-4, gp: 3.0e-4}
+  clip_grad_norm: 10.0
+  checkpoint_every: 100
+
+scheduler: {start: 900, factor: 0.5}
+
+hydra:
+  job:
+    config:
+      override_dirname: {kv_sep: _, item_sep: /, exclude_keys: [seed]}
+  sweep:
+    subdir: ${run_subdir:${hydra.job.override_dirname},${seed}}

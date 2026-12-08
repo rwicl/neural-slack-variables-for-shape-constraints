@@ -1,0 +1,2 @@
+# @package _global_
+method: {transform: asinh-feasible, softness: 1}

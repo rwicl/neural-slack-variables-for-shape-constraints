@@ -1,0 +1,13 @@
+defaults: [base, _self_]
+
+method:
+  name: pdl-neural-alm
+  rho: {ramp: cooldown, value: 1.0, factor: 1.01, patience: 1, weight_max: 100.0, active_epochs: 900}
+  eps: {cal: "${eps}", str: "${eps}"}
+  dual_step: null
+  multiplier_lr: 3.0e-4
+  dual_phase_every: 1
+  dual_phase_epochs: 1
+  clip_grad_norm: ${train.clip_grad_norm}
+
+multiplier: {hidden_channels: [64, 64, 64], omega_0: 30.0, film_hidden_channels: [128], raw_init: 0.0}

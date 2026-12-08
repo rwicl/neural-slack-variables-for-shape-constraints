@@ -1,0 +1,3 @@
+type: siren
+hidden_channels: [16, 16, 16]
+omega_0: 15.0

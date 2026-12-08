@@ -1,0 +1,14 @@
+defaults: [protocol, _self_]
+
+method:
+  name: nsv
+  rho: 1.0e3
+  eps: {dfdx: "${eps}"}
+  transform: asinh-feasible
+  softness: 0.01
+  p: 2.0
+  slack_lr: 5.0e-4
+
+scheduler: {start: 9000, factor: 0.5}
+
+slack: {output: exp, raw_init: 0.0}

@@ -1,0 +1,3 @@
+defaults: [nsv, _self_]
+
+method: {sobolev_weight: 0.01}

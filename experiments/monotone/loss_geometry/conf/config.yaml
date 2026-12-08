@@ -1,0 +1,14 @@
+geometries: [sigma_inf, sigma_1, sigma_0.1, sigma_0.01, sigma_0.001]
+rhos: [1, 10, 100, 1000, 10000]
+half_lives: [0]
+
+runs:
+  nsv_exp: {config: nsv-exp.yaml, sweep: {+geometry: "${geometries}", method.rho: "${rhos}"}}
+  ema: {config: ema.yaml, sweep: {+geometry: "${geometries}", method.half_life: "${half_lives}", method.rho: "${rhos}"}}
+seeds: [47, 48, 49, 50, 51]
+overrides: []
+n_jobs: 3
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

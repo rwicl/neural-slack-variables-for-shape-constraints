@@ -1,0 +1,36 @@
+device: mps
+seed: {init: 1, noise: 40, data: 0, target: 123, points: 1000}
+
+problem:
+  dim: ???
+  num_pieces: 10
+  mu: 1.0e-4
+  eps: 0.2
+  num_data_points: 1000
+  noise_std: 0.05
+  pad: 0.0
+
+points: {size: 10000, randomize: true}
+
+model: {type: plain, hidden_channels: [128, 128, 128], hidden_activation: softplus}
+
+optimizer: {_target_: torch.optim.AdamW, lr: 1.0e-3, weight_decay: 0.0}
+
+scheduler: {start: 9000, factor: 0.5}
+
+train:
+  num_epochs: 10000
+  clip_grad_norm: 10.0
+  eval_every: 10
+  log_every: 1000
+  metrics_every: 100
+  tail_epochs: 1000
+
+estimate_violations: {num_samples: 10000000, chunk_size: 10000, seed: 0}
+
+hydra:
+  job:
+    config:
+      override_dirname: {kv_sep: _, item_sep: /, exclude_keys: [seed]}
+  sweep:
+    subdir: ${hydra.job.override_dirname}/seed_${seed.init}

@@ -1,0 +1,11 @@
+seed: "{init:0,data:42,points:0}"
+runs:
+  pen: {config: pen.yaml}
+  nsv:
+    config: nsv.yaml
+    sweep: {+slack: [siren_16], method.slack_lr: [6.25e-5]}
+overrides: [train.eval_every=10]
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

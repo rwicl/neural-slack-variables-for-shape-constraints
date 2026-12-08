@@ -1,0 +1,15 @@
+runs:
+  nsv:
+    config: nsv.yaml
+    label: NSV
+    sweep:
+      +slack: [tanh_1, tanh_4, tanh_16, tanh_64, tanh_256, siren_1, siren_4, siren_16, siren_64, siren_256]
+      method.slack_lr: [6.25e-5, 2.5e-4, 1.0e-3, 4.0e-3, 1.6e-2]
+  pen: {config: pen.yaml, label: Penalty}
+num_seeds: 5
+overrides: []
+n_jobs: 5
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

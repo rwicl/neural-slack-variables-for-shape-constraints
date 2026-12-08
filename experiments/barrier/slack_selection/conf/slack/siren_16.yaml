@@ -1,0 +1,2 @@
+# @package _global_
+slack: {type: siren, hidden_channels: [16, 16, 16], omega_0: 5.0}

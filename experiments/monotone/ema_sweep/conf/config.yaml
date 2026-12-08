@@ -1,0 +1,11 @@
+runs:
+  ema: {config: ema.yaml, sweep: {method.half_life: [0, 1, 4, 16, 64, 256, 1024, .inf]}}
+  ema_identity: {config: ema.yaml, sweep: {method.half_life: [0, 1, 4, 16, 64, 256, 1024, .inf], method.transform: [identity], method.softness: [null], method.rho: [10, 100, 1000]}}
+  ema_weak: {config: ema.yaml, sweep: {method.half_life: [0, 1, 4, 16, 64, 256, 1024, .inf], method.rho: [10, 100]}}
+seeds: [47, 48, 49, 50, 51]
+overrides: []
+n_jobs: 3
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
